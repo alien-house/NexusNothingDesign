@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業情報 — NEXUS STRATEGY株式会社</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Wix+Madefor+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #FFFFFF;
+  --bg-subtle: #F0F7FF;
+  --bg-blue-light: #E1EFFD;
+  --surface: #FFFFFF;
+  --border-light: #E8F0F8;
+  --border: #C8DAF0;
+  --text-heading: #0A2540;
+  --text-body: #334E68;
+  --text-sub: #627D98;
+  --text-muted: #9FB3C8;
+  --blue-pale: #E8F4FD;
+  --blue-light: #BAD8F7;
+  --blue-mid: #3EA8E5;
+  --blue-main: #1A8FD1;
+  --blue-deep: #0D6FA8;
+  --blue-navy: #0A4578;
+  --blue-dark: #062C50;
+  --shadow-sm: 0 2px 8px rgba(10,69,120,0.08);
+  --shadow-md: 0 4px 16px rgba(10,69,120,0.10);
+  --shadow-lg: 0 8px 32px rgba(10,69,120,0.12);
+  --shadow-blue: 0 4px 20px rgba(26,143,209,0.25);
+}
+
+html, body {
+  background: var(--white);
+  color: var(--text-body);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px; line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; }
+
+.wix { font-family: "Wix Madefor Text", sans-serif; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--blue-navy);
+  height: 68px; display: flex; align-items: center;
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.nav-logo { font-family: "Wix Madefor Text", sans-serif; font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
+.nav-logo span { font-weight: 400; color: rgba(255,255,255,0.7); margin-left: 2px; }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.8); transition: color 0.15s; }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.nav-btns { display: flex; gap: 10px; }
+.nav-btn-doc { font-size: 13px; font-weight: 500; color: #fff; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 5px; transition: background 0.15s; }
+.nav-btn-doc:hover { background: rgba(255,255,255,0.25); }
+.nav-btn-contact { font-size: 13px; font-weight: 500; color: #fff; background: var(--blue-main); padding: 8px 18px; border-radius: 5px; transition: background 0.15s; }
+.nav-btn-contact:hover { background: var(--blue-deep); }
+
+/* ─── PAGE HERO ─── */
+.page-hero {
+  margin-top: 68px;
+  background: linear-gradient(135deg, #0A4578 0%, #1A8FD1 100%);
+  padding: 64px 0 56px; position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=60');
+  background-size: cover; background-position: center;
+  opacity: 0.08;
+}
+.page-hero-inner { position: relative; z-index: 1; }
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 12px; color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+}
+.breadcrumb a { color: rgba(255,255,255,0.6); transition: color 0.15s; }
+.breadcrumb a:hover { color: #fff; }
+.breadcrumb-sep { color: rgba(255,255,255,0.4); }
+.page-hero-title {
+  font-size: 40px; font-weight: 700; line-height: 1.2;
+  color: #fff; margin-bottom: 10px;
+}
+.page-hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); }
+
+/* ─── ANCHOR NAV ─── */
+.anchor-nav {
+  position: sticky; top: 68px; z-index: 90;
+  background: var(--white);
+  border-bottom: 1px solid var(--border-light);
+}
+.anchor-nav-inner {
+  display: flex; gap: 0; overflow-x: auto;
+}
+.anchor-nav-inner::-webkit-scrollbar { display: none; }
+.anchor-link {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--text-sub); white-space: nowrap;
+  padding: 16px 24px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.anchor-link:hover { color: var(--blue-main); border-bottom-color: var(--blue-light); }
+.anchor-link.active { color: var(--blue-main); border-bottom-color: var(--blue-main); }
+
+/* ─── SECTION COMMON ─── */
+.section { padding: 88px 0; }
+.section-alt { background: var(--bg-subtle); }
+.section-label {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--blue-main); margin-bottom: 10px;
+}
+.section-title {
+  font-size: 34px; font-weight: 700; line-height: 1.4;
+  color: var(--text-heading); margin-bottom: 16px;
+}
+
+/* ─── PHILOSOPHY ─── */
+.philosophy { padding: 96px 0; background: var(--white); }
+.philosophy-copy {
+  font-size: 48px; font-weight: 700; line-height: 1.4;
+  color: var(--text-heading); letter-spacing: -0.01em;
+  margin-bottom: 48px;
+  position: relative; padding-left: 28px;
+}
+.philosophy-copy::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 4px; border-radius: 2px;
+  background: linear-gradient(to bottom, var(--blue-mid), var(--blue-main));
+}
+.philosophy-body {
+  font-size: 16px; line-height: 2; color: var(--text-body);
+  max-width: 720px;
+}
+.philosophy-body p { margin-bottom: 20px; }
+.philosophy-body p:last-child { margin-bottom: 0; }
+
+/* ─── MESSAGE ─── */
+.message { padding: 88px 0; background: var(--bg-subtle); }
+.message-inner {
+  display: grid; grid-template-columns: 360px 1fr; gap: 72px; align-items: start;
+}
+.message-img-wrap { position: sticky; top: 140px; }
+.message-img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top;
+  border-radius: 16px; box-shadow: var(--shadow-lg);
+}
+.message-label { font-family: "Wix Madefor Text", sans-serif; font-size: 12px; color: var(--text-muted); margin-top: 16px; text-align: center; }
+.message-body { font-size: 15px; line-height: 2; color: var(--text-body); }
+.message-body p { margin-bottom: 24px; }
+.message-body p:last-of-type { margin-bottom: 36px; }
+.message-sig {
+  border-top: 1px solid var(--border-light); padding-top: 24px;
+  display: flex; align-items: center; gap: 16px;
+}
+.message-sig-img {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: top;
+  border: 2px solid var(--border);
+}
+.message-sig-name {
+  font-size: 18px; font-weight: 700; color: var(--text-heading); line-height: 1.3;
+}
+.message-sig-title { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
+/* ─── OVERVIEW ─── */
+.overview { padding: 88px 0; }
+.overview-table { width: 100%; border-collapse: collapse; }
+.overview-table tr { border-top: 1px solid var(--border-light); }
+.overview-table tr:last-child { border-bottom: 1px solid var(--border-light); }
+.overview-table th {
+  width: 200px; padding: 22px 24px;
+  font-size: 14px; font-weight: 500; color: var(--text-sub);
+  text-align: left; vertical-align: top;
+  background: var(--bg-subtle);
+}
+.overview-table td {
+  padding: 22px 32px; font-size: 15px; line-height: 1.8; color: var(--text-body);
+}
+.overview-table td ul { padding-left: 0; list-style: none; }
+.overview-table td ul li { padding: 2px 0; }
+.overview-table td ul li::before { content: '─ '; color: var(--text-muted); }
+
+/* ─── OFFICERS ─── */
+.officers { padding: 88px 0; background: var(--bg-subtle); }
+.officers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.officer-card {
+  background: var(--white); border: 1px solid var(--border-light);
+  border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.officer-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.officer-img { width: 100%; height: 280px; object-fit: cover; object-position: top; }
+.officer-info { padding: 22px 24px 26px; }
+.officer-role {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--blue-main); margin-bottom: 8px;
+}
+.officer-name { font-size: 20px; font-weight: 700; color: var(--text-heading); margin-bottom: 2px; }
+.officer-name-en { font-family: "Wix Madefor Text", sans-serif; font-size: 13px; color: var(--text-muted); }
+
+/* ─── OFFICES ─── */
+.offices { padding: 88px 0; }
+.offices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.office-card {
+  background: var(--white); border: 1px solid var(--border-light);
+  border-radius: 12px; padding: 28px;
+  box-shadow: var(--shadow-sm); transition: all 0.2s;
+}
+.office-card:hover { border-color: var(--blue-light); box-shadow: var(--shadow-md); }
+.office-card.hq { border-color: var(--blue-main); border-width: 2px; }
+.office-badge {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--blue-pale); color: var(--blue-main);
+  padding: 3px 10px; border-radius: 999px;
+  display: inline-block; margin-bottom: 12px;
+}
+.office-name {
+  font-size: 17px; font-weight: 700; color: var(--text-heading);
+  margin-bottom: 12px;
+}
+.office-addr { font-size: 13px; line-height: 1.75; color: var(--text-sub); }
+
+/* ─── HISTORY ─── */
+.history { padding: 88px 0; background: var(--bg-subtle); }
+.history-list { position: relative; padding-left: 32px; }
+.history-list::before {
+  content: '';
+  position: absolute; left: 6px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--border);
+}
+.history-item { position: relative; padding-bottom: 40px; }
+.history-item:last-child { padding-bottom: 0; }
+.history-dot {
+  position: absolute; left: -32px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--blue-main);
+}
+.history-item.milestone .history-dot {
+  background: var(--blue-main); border-color: var(--blue-main);
+}
+.history-year {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--blue-main); margin-bottom: 6px;
+}
+.history-text { font-size: 15px; line-height: 1.8; color: var(--text-body); }
+.history-text strong { color: var(--text-heading); font-weight: 700; }
+
+/* ─── CTA ─── */
+.cta {
+  padding: 64px 48px;
+  background: linear-gradient(135deg, #1a6b7a 0%, #0e4f62 50%, #0a3d52 100%);
+}
+.cta-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cta-card {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px; padding: 48px 44px;
+}
+.cta-card-top { border-top: 1px solid rgba(255,255,255,0.3); padding-top: 20px; margin-bottom: 32px; display: flex; align-items: center; gap: 8px; }
+.cta-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.7); }
+.cta-lbl { font-family: "Wix Madefor Text", sans-serif; font-size: 13px; color: rgba(255,255,255,0.85); }
+.cta-title { font-size: 36px; font-weight: 700; line-height: 1.3; color: #fff; margin-bottom: 20px; }
+.cta-desc { font-size: 14px; line-height: 1.85; color: rgba(255,255,255,0.75); margin-bottom: 36px; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; color: #0e4f62;
+  font-size: 15px; font-weight: 700;
+  padding: 14px 32px; border-radius: 8px;
+  border: 2px solid transparent; transition: all 0.2s;
+}
+.cta-btn:hover { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6); }
+
+/* ─── FOOTER ─── */
+footer { background: var(--blue-dark); padding: 48px 0 36px; }
+.footer-inner { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
+.footer-logo { font-family: "Wix Madefor Text", sans-serif; font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color 0.15s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; font-size: 12px; color: rgba(255,255,255,0.3); text-align: center; }
+
+/* ─── RESPONSIVE ─── */
+/* ハンバーガーボタン */
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: #fff; border-radius: 2px;
+  transition: all 0.25s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* モバイルメニュー */
+.mobile-menu {
+  display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+  background: var(--blue-navy); flex-direction: column;
+  padding: 16px 24px 24px; gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.85);
+  padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: color 0.15s;
+}
+.mobile-menu a:hover { color: #fff; }
+.mobile-menu a.active { color: #fff; }
+.mobile-menu-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.mobile-menu-btns a {
+  text-align: center; border-bottom: none; padding: 12px;
+  border-radius: 6px; font-size: 14px;
+}
+.mobile-menu-btns .m-btn-doc { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); }
+.mobile-menu-btns .m-btn-contact { background: var(--blue-main); }
+
+@media (max-width: 900px) {
+  .container { padding: 0 24px; }
+
+  /* NAV */
+  .nav-links, .nav-btns { display: none; }
+  .nav-hamburger { display: flex; }
+
+  /* PAGE HERO */
+  .page-hero { padding: 48px 0 40px; }
+  .page-hero-title { font-size: 28px; }
+
+  /* ANCHOR NAV */
+  .anchor-link { padding: 14px 16px; font-size: 12px; }
+
+  /* SECTION */
+  .section { padding: 64px 0; }
+  .philosophy { padding: 64px 0; }
+  .section-title { font-size: 26px; }
+
+  /* PHILOSOPHY */
+  .philosophy-copy { font-size: 30px; padding-left: 20px; }
+
+  /* MESSAGE */
+  .message { padding: 64px 0; }
+  .message-inner { grid-template-columns: 1fr; gap: 40px; }
+  .message-img-wrap { position: static; }
+  .message-img { aspect-ratio: 4/3; }
+
+  /* OVERVIEW TABLE */
+  .overview-table th,
+  .overview-table td { display: block; width: 100%; }
+  .overview-table th { padding: 16px 16px 8px; border-bottom: none; font-size: 13px; }
+  .overview-table td { padding: 0 16px 16px; font-size: 14px; }
+
+  /* OFFICERS */
+  .officers { padding: 64px 0; }
+  .officers-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* OFFICES */
+  .offices { padding: 64px 0; }
+  .offices-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  /* HISTORY */
+  .history { padding: 64px 0; }
+
+  /* CTA */
+  .cta { padding: 48px 24px; }
+  .cta-inner { grid-template-columns: 1fr; gap: 16px; }
+  .cta-card { padding: 32px 28px; }
+  .cta-title { font-size: 26px; }
+
+  /* FOOTER */
+  .footer-inner { flex-direction: column; gap: 28px; }
+  .footer-links { flex-wrap: wrap; gap: 16px; }
+}
+
+@media (max-width: 560px) {
+  .container { padding: 0 16px; }
+  .page-hero-title { font-size: 24px; }
+  .philosophy-copy { font-size: 24px; }
+  .section-title { font-size: 22px; }
+  .officers-grid { grid-template-columns: 1fr; }
+  .message-sig { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">NEXUS<span> STRATEGY</span></div>
+    <div class="nav-links">
+      <a href="index.html">会社について</a>
+      <a href="#">サービス</a>
+      <a href="#">導入事例</a>
+      <a href="#">ニュース</a>
+      <a href="company.html" class="active">企業情報</a>
+    </div>
+    <div class="nav-btns">
+      <a href="#" class="nav-btn-doc">お役立ち資料</a>
+      <a href="#" class="nav-btn-contact">お問い合わせ</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- モバイルメニュー -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">会社について</a>
+  <a href="#">サービス</a>
+  <a href="#">導入事例</a>
+  <a href="#">ニュース</a>
+  <a href="company.html" class="active">企業情報</a>
+  <div class="mobile-menu-btns">
+    <a href="#" class="m-btn-doc">お役立ち資料</a>
+    <a href="#" class="m-btn-contact">お問い合わせ</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">TOP</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>企業情報</span>
+    </div>
+    <h1 class="page-hero-title">企業情報</h1>
+    <p class="page-hero-sub">Company Information</p>
+  </div>
+</div>
+
+<!-- ANCHOR NAV -->
+<div class="anchor-nav">
+  <div class="container">
+    <div class="anchor-nav-inner">
+      <a href="#philosophy" class="anchor-link active">企業理念</a>
+      <a href="#message" class="anchor-link">代表メッセージ</a>
+      <a href="#overview" class="anchor-link">会社概要</a>
+      <a href="#officers" class="anchor-link">役員紹介</a>
+      <a href="#offices" class="anchor-link">拠点</a>
+      <a href="#history" class="anchor-link">沿革</a>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="container">
+    <div class="section-label">Philosophy</div>
+    <h2 class="section-title" style="margin-bottom: 48px;">企業理念</h2>
+    <div class="philosophy-copy">
+      教育よりも早く、<br>
+      採用より確実に。<br>
+      知的生産性に、革命を。
+    </div>
+    <div class="philosophy-body">
+      <p>優秀な人材の育成は、どの企業においても共通の大きな課題です。しかし、育成には時間もコストもかかり、採用にも不確実性が伴います。</p>
+      <p>私たちは、こうした課題をテクノロジーの力で解決します。経験の浅い人でも、無駄な寄り道をせず最短で正解にたどり着ける未来をつくる。</p>
+      <p>それにより、顧客の課題と真剣に向き合う時間が生まれ、コンサルティングの質を高めることができます。</p>
+      <p>当社は、実績に裏付けられた知見とテクノロジーを融合し、DX領域の知的生産性に革命をもたらします。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message" id="message">
+  <div class="container">
+    <div class="section-label">Message</div>
+    <h2 class="section-title" style="margin-bottom: 56px;">代表メッセージ</h2>
+    <div class="message-inner">
+      <div class="message-img-wrap">
+        <img class="message-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="代表取締役">
+        <p class="message-label">代表取締役<br>中村 健二</p>
+      </div>
+      <div>
+        <div class="message-body">
+          <p>当社の経営理念は「教育よりも早く、採用より確実に。知的生産性に、革命を。」です。この経営理念には、DX領域の知的生産性に革命をもたらす想いを込めています。</p>
+          <p>優秀な人材の育成は、どんな会社においても大きな課題です。しかし、人の育成はどうしても不確実で、時間もお金もかかるものです。</p>
+          <p>当社は、不確実で時間のかかる「人材育成」ではなく、テクノロジーの力で人材の能力を底上げできないか、という課題意識から生まれた会社です。</p>
+          <p>私たちがつくるのは、たとえ経験が浅い人でも、無駄な寄り道をすることなく、最短で正解に辿り着ける未来。それは、顧客の課題と向き合う時間を生みだし、コンサルティングの質を高めていくことにつながります。</p>
+          <p>当社は実績に裏付けされた知見とテクノロジーの力で、DXコンサルティングの知的生産性に革命をもたらします。</p>
+        </div>
+        <div class="message-sig">
+          <img class="message-sig-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="中村健二">
+          <div>
+            <div class="message-sig-name">中村 健二</div>
+            <div class="message-sig-title">NEXUS STRATEGY株式会社　代表取締役</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title" style="margin-bottom: 48px;">会社概要</h2>
+    <table class="overview-table">
+      <tr>
+        <th>会社名</th>
+        <td>NEXUS STRATEGY株式会社</td>
+      </tr>
+      <tr>
+        <th>代表者</th>
+        <td>代表取締役　中村 健二</td>
+      </tr>
+      <tr>
+        <th>設立</th>
+        <td>2016年4月1日</td>
+      </tr>
+      <tr>
+        <th>資本金</th>
+        <td>5,000万円</td>
+      </tr>
+      <tr>
+        <th>従業員数</th>
+        <td>87名（2024年4月現在）</td>
+      </tr>
+      <tr>
+        <th>事業内容</th>
+        <td>
+          <ul>
+            <li>DX戦略立案・コンサルティングの提供</li>
+            <li>システム実装・開発支援</li>
+            <li>組織変革・人材育成支援</li>
+            <li>DXプラットフォームの開発および販売</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>所在地（本社）</th>
+        <td>〒100-0005<br>東京都千代田区丸の内1-1-1 パレスビル8階</td>
+      </tr>
+      <tr>
+        <th>お問い合わせ</th>
+        <td>info@nexus-strategy.co.jp</td>
+      </tr>
+      <tr>
+        <th>認証</th>
+        <td>
+          プライバシーマーク<br>
+          <span style="font-size:13px; color:var(--text-sub);">登録番号：第17004573号　取得日：2023年2月20日</span>
+        </td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- OFFICERS -->
+<section class="section section-alt officers" id="officers" style="padding: 88px 0;">
+  <div class="container">
+    <div class="section-label">Officers</div>
+    <h2 class="section-title" style="margin-bottom: 48px;">役員紹介</h2>
+    <div class="officers-grid">
+      <div class="officer-card">
+        <img class="officer-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="代表取締役">
+        <div class="officer-info">
+          <div class="officer-role">Representative Director / CEO</div>
+          <div class="officer-name">中村 健二</div>
+          <div class="officer-name-en">Kenji Nakamura</div>
+        </div>
+      </div>
+      <div class="officer-card">
+        <img class="officer-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="COO">
+        <div class="officer-info">
+          <div class="officer-role">Chief Operating Officer</div>
+          <div class="officer-name">佐藤 博</div>
+          <div class="officer-name-en">Hiroshi Sato</div>
+        </div>
+      </div>
+      <div class="officer-card">
+        <img class="officer-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="執行役員">
+        <div class="officer-info">
+          <div class="officer-role">Executive Officer / CTO</div>
+          <div class="officer-name">田中 由紀</div>
+          <div class="officer-name-en">Yuki Tanaka</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICES -->
+<section class="section offices" id="offices">
+  <div class="container">
+    <div class="section-label">Offices</div>
+    <h2 class="section-title" style="margin-bottom: 48px;">拠点</h2>
+    <div class="offices-grid">
+      <div class="office-card hq">
+        <div class="office-badge">本社</div>
+        <div class="office-name">東京オフィス</div>
+        <div class="office-addr">
+          〒100-0005<br>
+          東京都千代田区丸の内1-1-1<br>
+          パレスビル8階
+        </div>
+      </div>
+      <div class="office-card">
+        <div class="office-badge">拠点</div>
+        <div class="office-name">大阪オフィス</div>
+        <div class="office-addr">
+          〒530-0057<br>
+          大阪府大阪市北区曽根崎2-5-10<br>
+          梅田パシフィックビル5階
+        </div>
+      </div>
+      <div class="office-card">
+        <div class="office-badge">拠点</div>
+        <div class="office-name">福岡オフィス</div>
+        <div class="office-addr">
+          〒812-0013<br>
+          福岡県福岡市博多区博多駅東3-1-29<br>
+          博多第2ムカヰビル2階
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <div class="container">
+    <div class="section-label">History</div>
+    <h2 class="section-title" style="margin-bottom: 56px;">沿革</h2>
+    <div class="history-list">
+      <div class="history-item">
+        <div class="history-dot"></div>
+        <div class="history-year">2016年4月</div>
+        <div class="history-text">NEXUS STRATEGY株式会社を設立。DXコンサルティング事業を開始。</div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot"></div>
+        <div class="history-year">2017年</div>
+        <div class="history-text">製造業クライアント向けDX戦略支援を開始。初年度より10社の支援を達成。</div>
+      </div>
+      <div class="history-item milestone">
+        <div class="history-dot"></div>
+        <div class="history-year">2018年</div>
+        <div class="history-text"><strong>支援企業数50社を突破。</strong>大阪オフィスを開設し、関西エリアへ展開。</div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot"></div>
+        <div class="history-year">2019年9月</div>
+        <div class="history-text">DXプラットフォーム「NEXUS Core」のβ版提供を開始。</div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot"></div>
+        <div class="history-year">2020年</div>
+        <div class="history-text">コロナ禍でのリモートDX支援体制を整備。オンライン対応サービスを本格展開。</div>
+      </div>
+      <div class="history-item milestone">
+        <div class="history-dot"></div>
+        <div class="history-year">2021年4月</div>
+        <div class="history-text"><strong>大手製造業A社、グループ全社にNEXUS Coreを導入。</strong></div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot"></div>
+        <div class="history-year">2022年</div>
+        <div class="history-text">プライバシーマーク取得。組織変革支援サービスを新設。</div>
+      </div>
+      <div class="history-item milestone">
+        <div class="history-dot"></div>
+        <div class="history-year">2023年3月</div>
+        <div class="history-text"><strong>支援企業数200社を突破。</strong>福岡オフィスを開設し、3拠点体制に。</div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot"></div>
+        <div class="history-year">2023年12月</div>
+        <div class="history-text">「NEXUS Core」利用企業数500社、ユーザー数10万人を突破。</div>
+      </div>
+      <div class="history-item milestone">
+        <div class="history-dot"></div>
+        <div class="history-year">2024年</div>
+        <div class="history-text"><strong>累計支援企業数230社を達成。プロジェクト成功率94%を継続維持。</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-inner">
+    <div class="cta-card">
+      <div class="cta-card-top">
+        <div class="cta-dot"></div>
+        <div class="cta-lbl">Contact</div>
+      </div>
+      <div class="cta-title">お問い合わせ</div>
+      <p class="cta-desc">採用やパートナー応募、お見積もり依頼や詳しいご相談をされたい場合にはお問い合わせフォームをご活用ください。</p>
+      <a href="#" class="cta-btn">お問い合わせする →</a>
+    </div>
+    <div class="cta-card">
+      <div class="cta-card-top">
+        <div class="cta-dot"></div>
+        <div class="cta-lbl">Request Information</div>
+      </div>
+      <div class="cta-title">資料請求</div>
+      <p class="cta-desc">社内で検討されたい方のために実績などをまとめた会社案内をPDFでご用意しています。ご自由にダウンロードください。</p>
+      <a href="#" class="cta-btn">資料をダウンロードする →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">NEXUS STRATEGY株式会社</div>
+        <div class="footer-tagline">DX戦略立案・システム実装・組織変革支援</div>
+      </div>
+      <div class="footer-links">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">サイトマップ</a>
+        <a href="#">採用情報</a>
+        <a href="#">お問い合わせ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 NEXUS STRATEGY Inc. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // アンカーナビのアクティブ切り替え
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const anchors = document.querySelectorAll('.anchor-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 160) current = sec.getAttribute('id');
+    });
+    anchors.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // ハンバーガーメニュー
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  // メニュー内リンクをクリックしたら閉じる
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>

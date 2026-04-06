@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS STRATEGY株式会社 — DXコンサルティング</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Wix+Madefor+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #FFFFFF;
+  --bg-subtle: #F0F7FF;
+  --bg-blue-light: #E1EFFD;
+  --surface: #FFFFFF;
+  --border-light: #E8F0F8;
+  --border: #C8DAF0;
+  --text-heading: #0A2540;
+  --text-body: #334E68;
+  --text-sub: #627D98;
+  --text-muted: #9FB3C8;
+  --blue-pale: #E8F4FD;
+  --blue-light: #BAD8F7;
+  --blue-mid: #3EA8E5;
+  --blue-main: #1A8FD1;
+  --blue-deep: #0D6FA8;
+  --blue-navy: #0A4578;
+  --blue-dark: #062C50;
+  --success: #059669;
+  --shadow-xs: 0 1px 2px rgba(10,69,120,0.06);
+  --shadow-sm: 0 2px 8px rgba(10,69,120,0.08);
+  --shadow-md: 0 4px 16px rgba(10,69,120,0.10);
+  --shadow-lg: 0 8px 32px rgba(10,69,120,0.12);
+  --shadow-blue: 0 4px 20px rgba(26,143,209,0.25);
+  --grad-hero: linear-gradient(135deg, #0A4578 0%, #1A8FD1 100%);
+  --grad-card: linear-gradient(135deg, #3EA8E5 0%, #0D6FA8 100%);
+}
+
+html, body {
+  background: var(--white);
+  color: var(--text-body);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; }
+img { display: block; }
+
+/* ─── UTILITY ─── */
+.serif { font-family: "Noto Sans JP", sans-serif; }
+.inter { font-family: "Wix Madefor Text", sans-serif; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+.section-label {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--blue-main); margin-bottom: 10px;
+}
+.section-title {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 34px; font-weight: 700; line-height: 1.4;
+  color: var(--text-heading); letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 15px; line-height: 1.85;
+  color: var(--text-sub); max-width: 540px;
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px; font-weight: 500;
+  padding: 14px 36px; border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer; border: none;
+}
+.btn-primary {
+  background: var(--blue-main); color: #fff;
+  box-shadow: var(--shadow-blue);
+}
+.btn-primary:hover { background: var(--blue-deep); }
+.btn-white {
+  background: #fff; color: var(--blue-navy);
+  font-weight: 600;
+}
+.btn-white:hover { background: var(--blue-pale); }
+.btn-outline {
+  background: transparent; color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.5);
+}
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: transparent;
+  height: 72px;
+  display: flex; align-items: center;
+  transition: background 0.3s;
+}
+nav.scrolled { background: rgba(10,69,120,0.95); backdrop-filter: blur(8px); }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+}
+.nav-logo {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 17px; font-weight: 700;
+  color: #fff; letter-spacing: 0.02em;
+}
+.nav-logo span { font-weight: 300; margin-left: 2px; color: rgba(255,255,255,0.75); }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-btns { display: flex; gap: 10px; align-items: center; }
+.nav-btn-doc {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; color: #fff;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 18px; border-radius: 5px;
+  transition: background 0.15s;
+}
+.nav-btn-doc:hover { background: rgba(255,255,255,0.25); }
+.nav-btn-contact {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; color: #fff;
+  background: var(--blue-main);
+  padding: 8px 18px; border-radius: 5px;
+  transition: background 0.15s;
+}
+.nav-btn-contact:hover { background: var(--blue-deep); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  height: 100vh; min-height: 640px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=85');
+  background-size: cover; background-position: center 20%;
+}
+.hero-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10,40,80,0.82) 0%,
+    rgba(10,40,80,0.55) 45%,
+    rgba(10,40,80,0.08) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 1180px; margin: 0 auto;
+  padding: 0 48px 80px;
+}
+.hero-en {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 20px;
+}
+.hero-headline {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 58px; font-weight: 700; line-height: 1.3;
+  color: #fff; letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.hero-body {
+  font-size: 15px; line-height: 1.85;
+  color: rgba(255,255,255,0.8);
+  max-width: 440px; margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 12px; }
+
+/* ─── STATS BAR ─── */
+.stats-bar { background: var(--white); border-bottom: 1px solid var(--border-light); }
+.stats-bar-inner {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  max-width: 1180px; margin: 0 auto;
+}
+.stat-block {
+  padding: 36px 24px; text-align: center;
+  border-right: 1px solid var(--border-light);
+  transition: background 0.2s;
+}
+.stat-block:last-child { border-right: none; }
+.stat-block:hover { background: var(--bg-subtle); }
+.stat-num {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 42px; font-weight: 700; line-height: 1;
+  color: var(--blue-main); margin-bottom: 6px;
+}
+.stat-num sup { font-size: 22px; vertical-align: super; }
+.stat-lbl { font-size: 13px; color: var(--text-sub); }
+
+/* ─── SERVICES ─── */
+.services { padding: 88px 0; background: var(--white); }
+.services-head { text-align: center; margin-bottom: 56px; }
+.services-head .section-sub { margin: 0 auto; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--blue-light);
+}
+.service-img { width: 100%; height: 200px; object-fit: cover; }
+.service-body { padding: 28px 32px 32px; }
+.service-num {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--blue-main); margin-bottom: 10px;
+}
+.service-title {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 21px; font-weight: 700;
+  color: var(--text-heading); margin-bottom: 4px;
+}
+.service-title-en {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 12px; color: var(--text-muted); margin-bottom: 14px;
+}
+.service-desc { font-size: 14px; line-height: 1.8; color: var(--text-sub); margin-bottom: 22px; }
+.service-link {
+  font-size: 14px; font-weight: 500; color: var(--blue-main);
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: gap 0.15s;
+}
+.service-link:hover { gap: 8px; color: var(--blue-deep); }
+
+/* ─── ABOUT ─── */
+.about { padding: 88px 0; background: var(--bg-subtle); }
+.about-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 72px; align-items: center;
+}
+.about-img-wrap { position: relative; }
+.about-img {
+  width: 100%; height: 480px; object-fit: cover;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+}
+.about-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--grad-hero); color: #fff;
+  border-radius: 14px; padding: 20px 28px;
+  box-shadow: var(--shadow-blue);
+  text-align: center;
+}
+.about-badge-num {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 32px; font-weight: 700; line-height: 1;
+}
+.about-badge-lbl { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 4px; }
+.about-body { font-size: 15px; line-height: 1.9; color: var(--text-sub); margin-bottom: 28px; }
+.about-checks { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px; color: var(--text-body);
+}
+.check-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+  color: var(--blue-main); font-size: 11px; font-weight: 700;
+}
+
+/* ─── CASES ─── */
+.cases { padding: 88px 0; background: var(--white); }
+.cases-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 48px;
+}
+.cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.case-card {
+  border: 1px solid var(--border-light);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.case-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.case-img { width: 100%; height: 185px; object-fit: cover; }
+.case-body { padding: 24px 28px 28px; }
+.case-tag {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-main); background: var(--blue-pale);
+  padding: 4px 10px; border-radius: 999px;
+  display: inline-block; margin-bottom: 16px;
+}
+.case-metric {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 46px; font-weight: 700; line-height: 1;
+  color: var(--blue-main); margin-bottom: 4px;
+}
+.case-metric span { font-size: 22px; color: var(--text-muted); }
+.case-metric-lbl { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+.case-hr { border: none; border-top: 1px solid var(--border-light); margin-bottom: 14px; }
+.case-co { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 8px; }
+.case-desc { font-size: 13px; line-height: 1.75; color: var(--text-sub); }
+
+/* ─── PROCESS ─── */
+.process { padding: 88px 0; background: var(--bg-subtle); }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.process-step {
+  padding: 36px 28px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.process-step:last-child { border-right: none; }
+.step-line {
+  position: absolute; top: 52px; right: -1px;
+  width: 24px; height: 2px;
+  background: var(--blue-light); z-index: 1;
+}
+.process-step:last-child .step-line { display: none; }
+.step-num {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--blue-main); margin-bottom: 20px;
+}
+.step-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  color: var(--blue-main); font-size: 18px;
+}
+.step-title {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--text-heading); margin-bottom: 4px;
+}
+.step-title-en {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; color: var(--text-muted); margin-bottom: 14px;
+}
+.step-desc { font-size: 13px; line-height: 1.8; color: var(--text-sub); }
+
+/* ─── TEAM ─── */
+.team { padding: 88px 0; background: var(--white); }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.team-card {
+  border: 1px solid var(--border-light);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s;
+}
+.team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.team-img { width: 100%; height: 260px; object-fit: cover; object-position: top; }
+.team-info { padding: 18px 20px 22px; }
+.team-role {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--blue-main); margin-bottom: 6px;
+}
+.team-name {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--text-heading); margin-bottom: 2px;
+}
+.team-name-en {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 12px; color: var(--text-muted);
+}
+
+/* ─── LOGOS SLIDER ─── */
+.logos {
+  padding: 40px 0;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+}
+.logos-lbl {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-muted);
+  text-align: center; margin-bottom: 28px;
+}
+.logos-track-wrap {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.logos-track {
+  display: flex; gap: 0; align-items: center;
+  width: max-content;
+  animation: logoScroll 28s linear infinite;
+}
+.logos-track:hover { animation-play-state: paused; }
+@keyframes logoScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.logo-item {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 48px;
+  border-right: 1px solid var(--border-light);
+  height: 56px;
+  flex-shrink: 0;
+}
+.logo-item:last-child { border-right: none; }
+.logo-name {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.logo-item:hover .logo-name { color: var(--text-sub); }
+
+/* ─── NEWS ─── */
+.news { padding: 88px 0; background: var(--white); }
+.news-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 48px;
+}
+.news-more {
+  font-size: 14px; font-weight: 500; color: var(--blue-main);
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--border);
+  padding: 9px 20px; border-radius: 6px;
+  transition: all 0.15s;
+}
+.news-more:hover { background: var(--bg-subtle); border-color: var(--blue-light); }
+
+/* Pickup カードスライダー */
+.pickup-label {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--text-sub); margin-bottom: 20px;
+}
+.pickup-scroll {
+  display: flex; gap: 20px; overflow-x: auto;
+  padding-bottom: 16px; margin-bottom: 48px;
+  scrollbar-width: thin; scrollbar-color: var(--border-light) transparent;
+}
+.pickup-scroll::-webkit-scrollbar { height: 4px; }
+.pickup-scroll::-webkit-scrollbar-track { background: transparent; }
+.pickup-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.pickup-card {
+  flex-shrink: 0; width: 300px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.pickup-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pickup-img { width: 100%; height: 168px; object-fit: cover; display: block; }
+.pickup-body { padding: 16px 18px 20px; }
+.pickup-date {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 12px; color: var(--text-muted); margin-bottom: 8px;
+}
+.pickup-title {
+  font-size: 14px; font-weight: 500; line-height: 1.65;
+  color: var(--text-heading);
+  display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden;
+  margin-bottom: 12px;
+}
+.pickup-tag {
+  font-size: 11px; font-weight: 500;
+  color: var(--blue-main); background: var(--blue-pale);
+  padding: 3px 10px; border-radius: 999px;
+  display: inline-block;
+}
+
+/* Latest News リスト */
+.latestnews-head {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--blue-main); margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.latestnews-list { display: flex; flex-direction: column; }
+.latestnews-item {
+  display: grid; grid-template-columns: 100px 88px 1fr;
+  gap: 16px; align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-light);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.latestnews-item:last-child { border-bottom: 1px solid var(--border-light); }
+.latestnews-item:hover .latestnews-title { color: var(--blue-main); }
+.latestnews-date {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 13px; color: var(--text-muted); white-space: nowrap;
+}
+.latestnews-tag {
+  font-size: 11px; font-weight: 500;
+  color: var(--text-sub); background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 3px 10px; border-radius: 999px;
+  display: inline-block; white-space: nowrap;
+  justify-self: start;
+}
+.latestnews-title {
+  font-size: 14px; line-height: 1.65; color: var(--text-heading);
+  transition: color 0.15s;
+}
+
+/* ─── CTA ─── */
+.cta {
+  padding: 64px 48px;
+  background: linear-gradient(135deg, #1a6b7a 0%, #0e4f62 50%, #0a3d52 100%);
+  position: relative; overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=60');
+  background-size: cover; background-position: center;
+  opacity: 0.06; pointer-events: none;
+}
+.cta-inner {
+  position: relative; z-index: 1;
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.cta-card {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 48px 44px;
+  backdrop-filter: blur(4px);
+}
+.cta-card-top {
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 20px; margin-bottom: 32px;
+  display: flex; align-items: center; gap: 8px;
+}
+.cta-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.7); flex-shrink: 0;
+}
+.cta-lbl {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.02em;
+}
+.cta-title {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 36px; font-weight: 700; line-height: 1.3;
+  color: #fff; margin-bottom: 20px;
+}
+.cta-desc {
+  font-size: 14px; line-height: 1.85;
+  color: rgba(255,255,255,0.75); margin-bottom: 36px;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; color: #0e4f62;
+  font-size: 15px; font-weight: 700;
+  padding: 14px 32px; border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+.cta-btn:hover {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* ─── FOOTER ─── */
+footer { background: var(--blue-dark); padding: 48px 0 36px; }
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 40px;
+}
+.footer-logo {
+  font-family: "Wix Madefor Text", sans-serif;
+  font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;
+}
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.45); }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a {
+  font-size: 13px; color: rgba(255,255,255,0.55);
+  transition: color 0.15s;
+}
+.footer-links a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  font-size: 12px; color: rgba(255,255,255,0.3);
+  text-align: center;
+}
+
+/* ─── RESPONSIVE ─── */
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: #fff; border-radius: 2px; transition: all 0.25s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
+  background: rgba(10,40,80,0.97); flex-direction: column;
+  padding: 16px 24px 24px; gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.85);
+  padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.mobile-menu a:hover { color: #fff; }
+.mobile-menu-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.mobile-menu-btns a {
+  text-align: center; border-bottom: none; padding: 12px;
+  border-radius: 6px; font-size: 14px;
+}
+.mobile-menu-btns .m-btn-doc { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); }
+.mobile-menu-btns .m-btn-contact { background: var(--blue-main); }
+
+@media (max-width: 900px) {
+  .container { padding: 0 24px; }
+  .nav-links, .nav-btns { display: none; }
+  .nav-hamburger { display: flex; }
+
+  /* HERO */
+  .hero { height: auto; min-height: 100svh; align-items: flex-end; }
+  .hero-content { padding: 0 24px 64px; }
+  .hero-headline { font-size: 36px; }
+  .hero-body { font-size: 14px; }
+  .hero-actions { flex-direction: column; gap: 10px; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+
+  /* STATS BAR */
+  .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-block:nth-child(2) { border-right: none; }
+
+  /* SERVICES */
+  .services-grid { grid-template-columns: 1fr; }
+  .services-head .section-sub { text-align: left; }
+  .services-head .section-title { text-align: left; }
+
+  /* ABOUT */
+  .about-inner { grid-template-columns: 1fr; gap: 48px; }
+  .about-img { height: 320px; aspect-ratio: auto; }
+  .about-badge { bottom: -16px; right: 16px; }
+
+  /* CASES */
+  .cases-grid { grid-template-columns: 1fr; }
+  .cases-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+  /* PROCESS */
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .process-step { border-right: none; border-bottom: 1px solid var(--border-light); padding: 28px 0; margin: 0; }
+  .process-step:nth-child(odd) { border-right: 1px solid var(--border-light); padding-right: 24px; }
+  .process-step:nth-last-child(-n+2) { border-bottom: none; }
+  .step-line { display: none; }
+
+  /* TEAM */
+  .team-grid { grid-template-columns: 1fr 1fr; }
+
+  /* NEWS */
+  .news-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+  /* LOGOS */
+  .logos-lbl { margin-bottom: 20px; }
+
+  /* CTA */
+  .cta { padding: 48px 24px; }
+  .cta-inner { grid-template-columns: 1fr; }
+  .cta-card { padding: 32px 28px; }
+  .cta-title { font-size: 26px; }
+
+  /* FOOTER */
+  .footer-inner { flex-direction: column; gap: 24px; }
+  .footer-links { flex-wrap: wrap; gap: 16px; }
+
+  /* SECTION */
+  section.section { padding: 64px 0; }
+  .section-title { font-size: 26px; }
+}
+
+@media (max-width: 560px) {
+  .container { padding: 0 16px; }
+  .hero-headline { font-size: 28px; }
+  .stats-bar-inner { grid-template-columns: 1fr 1fr; }
+  .stat-num { font-size: 32px; }
+  .team-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-step { border-right: none !important; padding-right: 0 !important; }
+  .section-title { font-size: 22px; }
+  .pickup-card { width: 260px; }
+  .latestnews-item { grid-template-columns: 84px 1fr; grid-template-rows: auto auto; }
+  .latestnews-tag { grid-column: 2; grid-row: 1; }
+  .latestnews-title { grid-column: 1 / -1; grid-row: 2; padding-top: 4px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">NEXUS<span> STRATEGY</span></div>
+    <div class="nav-links">
+      <a href="#">会社について</a>
+      <a href="#">サービス</a>
+      <a href="#">導入事例</a>
+      <a href="#">ニュース</a>
+      <a href="#">採用情報</a>
+    </div>
+    <div class="nav-btns">
+      <a href="#" class="nav-btn-doc">お役立ち資料</a>
+      <a href="#" class="nav-btn-contact">お問い合わせ</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- モバイルメニュー -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">会社について</a>
+  <a href="#">サービス</a>
+  <a href="#">導入事例</a>
+  <a href="#">ニュース</a>
+  <a href="#">採用情報</a>
+  <div class="mobile-menu-btns">
+    <a href="#" class="m-btn-doc">お役立ち資料</a>
+    <a href="#" class="m-btn-contact">お問い合わせ</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-content">
+    <div class="hero-en">Transforming Your Business Through DX</div>
+    <h1 class="hero-headline">
+      戦略から実装まで、<br>
+      DXをやり切る<br>
+      パートナー。
+    </h1>
+    <p class="hero-body">
+      企業のDX戦略立案からシステム実装・組織変革まで<br>
+      一気通貫で支援します。
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-white">まずは無料相談</a>
+      <a href="#" class="btn btn-outline">サービス資料を見る</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-block">
+      <div class="stat-num">230<sup>社</sup></div>
+      <div class="stat-lbl">累計支援企業数</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">94<sup>%</sup></div>
+      <div class="stat-lbl">プロジェクト成功率</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">87<sup>名</sup></div>
+      <div class="stat-lbl">専門コンサルタント</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">3<sup>拠点</sup></div>
+      <div class="stat-lbl">東京・大阪・福岡</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="container">
+    <div class="services-head">
+      <div class="section-label">SERVICES</div>
+      <h2 class="section-title" style="text-align:center; margin:0 auto 16px;">3つの専門領域で、<br>DXを完遂する。</h2>
+      <p class="section-sub" style="text-align:center;">戦略立案で終わらせない。実装まで一気に走り切るチームが、あなたの会社のDXを支えます。</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="DX戦略立案">
+        <div class="service-body">
+          <div class="service-num">Service 01</div>
+          <div class="service-title">DX戦略立案</div>
+          <div class="service-title-en">DX Strategy</div>
+          <p class="service-desc">現状分析から将来像の設計まで。業界知識とデータ分析を掛け合わせ、実行可能な戦略ロードマップを策定します。</p>
+          <a href="#" class="service-link">詳しく見る →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&q=80" alt="システム実装">
+        <div class="service-body">
+          <div class="service-num">Service 02</div>
+          <div class="service-title">システム実装</div>
+          <div class="service-title-en">Implementation</div>
+          <p class="service-desc">戦略を現実に変える実装フェーズ。内製チームと共に動き、ベンダー依存ではなく自走できる組織を作ります。</p>
+          <a href="#" class="service-link">詳しく見る →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-img" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80" alt="組織変革支援">
+        <div class="service-body">
+          <div class="service-num">Service 03</div>
+          <div class="service-title">組織変革支援</div>
+          <div class="service-title-en">Transformation</div>
+          <p class="service-desc">ツールを入れるだけでは変わらない。人・プロセス・文化の変革を同時に進め、DXを組織に定着させます。</p>
+          <a href="#" class="service-link">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <img class="about-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="チームミーティング">
+        <div class="about-badge">
+          <div class="about-badge-num">2016</div>
+          <div class="about-badge-lbl">年創業</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">ABOUT US</div>
+        <h2 class="section-title">コンサルとエンジニアが、<br>一つのチームで動く。</h2>
+        <p class="about-body">多くのDXプロジェクトが失敗する理由は、戦略と実装が分断されているからです。NEXUSは設立当初から、コンサルタントとエンジニアを同じチームに配置し、構想から現場実装まで一気通貫で担います。</p>
+        <div class="about-checks">
+          <div class="check-item">
+            <div class="check-icon">✓</div>
+            <span>戦略と実装を同一チームが担当。分断なし。</span>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">✓</div>
+            <span>東京・大阪・福岡の3拠点。全国対応可能。</span>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">✓</div>
+            <span>プロジェクト終了後も自走できる体制を残す。</span>
+          </div>
+        </div>
+        <a href="#" class="btn btn-primary">会社について詳しく</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases">
+  <div class="container">
+    <div class="cases-head">
+      <div>
+        <div class="section-label">CASE STUDIES</div>
+        <h2 class="section-title" style="margin-bottom:0;">数字が語る、支援の成果。</h2>
+      </div>
+      <a href="#" class="btn btn-primary" style="font-size:14px; padding:11px 28px;">すべての事例を見る →</a>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <img class="case-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80" alt="製造業">
+        <div class="case-body">
+          <span class="case-tag">製造業 · DX戦略</span>
+          <div class="case-metric">68<span>%</span></div>
+          <div class="case-metric-lbl">業務プロセス自動化率</div>
+          <hr class="case-hr">
+          <div class="case-co">株式会社A製造（従業員800名）</div>
+          <p class="case-desc">基幹システムの刷新と現場オペレーション自動化により、月次業務コストを大幅削減。</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <img class="case-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" alt="小売業">
+        <div class="case-body">
+          <span class="case-tag">小売業 · データ活用</span>
+          <div class="case-metric">3.2<span>×</span></div>
+          <div class="case-metric-lbl">マーケティングROI改善</div>
+          <hr class="case-hr">
+          <div class="case-co">Bリテール株式会社（全国150店舗）</div>
+          <p class="case-desc">購買データ統合基盤の構築により顧客セグメント精度が向上。施策効果が3倍以上に。</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <img class="case-img" src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600&q=80" alt="物流">
+        <div class="case-body">
+          <span class="case-tag">物流 · 組織変革</span>
+          <div class="case-metric">41<span>%</span></div>
+          <div class="case-metric-lbl">人的工数削減</div>
+          <hr class="case-hr">
+          <div class="case-co">Cロジスティクス株式会社</div>
+          <p class="case-desc">配送管理システムの内製化と社内DX推進チームの組成により改善体制を確立。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="section-label">HOW WE WORK</div>
+    <h2 class="section-title" style="margin-bottom:48px;">4つのフェーズで、<br>確実に成果を出す。</h2>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">Step 01</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">現状診断</div>
+        <div class="step-title-en">Diagnose</div>
+        <p class="step-desc">経営課題・業務プロセス・ITインフラを多角的に診断。DXの阻害要因を明確化します。</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">Step 02</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">戦略設計</div>
+        <div class="step-title-en">Strategize</div>
+        <p class="step-desc">3〜5年のロードマップと優先施策を策定。経営層・現場双方が納得できる計画を作ります。</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">Step 03</div>
+        <div class="step-icon">⚙️</div>
+        <div class="step-title">実装・運用</div>
+        <div class="step-title-en">Implement</div>
+        <p class="step-desc">アジャイルで動きながら段階的に価値を届けます。ベンダーコントロールも一括対応。</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">Step 04</div>
+        <div class="step-icon">🚀</div>
+        <div class="step-title">定着・自走化</div>
+        <div class="step-title-en">Sustain</div>
+        <p class="step-desc">プロジェクト終了後も自走できる組織へ。内製チーム育成と継続改善の仕組みを残します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="container">
+    <div class="section-label">TEAM</div>
+    <h2 class="section-title" style="margin-bottom:12px;">現場を知る、<br>プロフェッショナル。</h2>
+    <p class="section-sub" style="margin-bottom:44px;">事業会社・外資コンサル・スタートアップ出身者が集まるチームです。</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="CEO">
+        <div class="team-info">
+          <div class="team-role">CEO / Founder</div>
+          <div class="team-name">中村 健二</div>
+          <div class="team-name-en">Kenji Nakamura</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="COO">
+        <div class="team-info">
+          <div class="team-role">COO</div>
+          <div class="team-name">田中 由紀</div>
+          <div class="team-name-en">Yuki Tanaka</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="CTO">
+        <div class="team-info">
+          <div class="team-role">CTO</div>
+          <div class="team-name">佐藤 博</div>
+          <div class="team-name-en">Hiroshi Sato</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Partner">
+        <div class="team-info">
+          <div class="team-role">Partner</div>
+          <div class="team-name">山本 愛子</div>
+          <div class="team-name-en">Aiko Yamamoto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news">
+  <div class="container">
+    <div class="news-head">
+      <h2 class="section-title" style="margin-bottom:0;">お知らせ</h2>
+      <a href="#" class="news-more">お知らせ一覧を見る →</a>
+    </div>
+
+    <!-- Pickup -->
+    <div class="pickup-label">Pickup</div>
+    <div class="pickup-scroll">
+      <a href="#" class="pickup-card">
+        <img class="pickup-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt="セミナー">
+        <div class="pickup-body">
+          <div class="pickup-date">2025.11.14</div>
+          <div class="pickup-title">【12月1日】共同セミナー開催｜DX推進を加速する組織変革の新アプローチ</div>
+          <span class="pickup-tag">イベント</span>
+        </div>
+      </a>
+      <a href="#" class="pickup-card">
+        <img class="pickup-img" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400&q=80" alt="セミナー2">
+        <div class="pickup-body">
+          <div class="pickup-date">2025.09.12</div>
+          <div class="pickup-title">【9月26日】共同セミナー開催｜見込み顧客を逃さない営業DX戦略</div>
+          <span class="pickup-tag">イベント</span>
+        </div>
+      </a>
+      <a href="#" class="pickup-card">
+        <img class="pickup-img" src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=400&q=80" alt="展示会">
+        <div class="pickup-body">
+          <div class="pickup-date">2025.08.07</div>
+          <div class="pickup-title">8月27〜29日｜DX推進EXPO 東京にて、最新ソリューションを初展示！</div>
+          <span class="pickup-tag">プレスリリース</span>
+        </div>
+      </a>
+      <a href="#" class="pickup-card">
+        <img class="pickup-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" alt="新サービス">
+        <div class="pickup-body">
+          <div class="pickup-date">2025.02.07</div>
+          <div class="pickup-title">【新サービス開始】中堅企業向けDX伴走支援プランの提供を開始します</div>
+          <span class="pickup-tag">プレスリリース</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Latest News -->
+    <div class="latestnews-head">Latest News</div>
+    <div class="latestnews-list">
+      <a href="#" class="latestnews-item">
+        <span class="latestnews-date">2026.3.19</span>
+        <span class="latestnews-tag">コラム</span>
+        <span class="latestnews-title">経営者が見えていない仕事が、会社を一番疲弊させている｜"現場ブラックボックス化"が進む組織の共通点</span>
+      </a>
+      <a href="#" class="latestnews-item">
+        <span class="latestnews-date">2026.2.25</span>
+        <span class="latestnews-tag">コラム</span>
+        <span class="latestnews-title">応募が来ない会社と、集まる会社の違い｜経営構造としての「採用」をどう捉えるか</span>
+      </a>
+      <a href="#" class="latestnews-item">
+        <span class="latestnews-date">2026.1.15</span>
+        <span class="latestnews-tag">お知らせ</span>
+        <span class="latestnews-title">2026年度 新卒採用エントリー受付を開始しました</span>
+      </a>
+      <a href="#" class="latestnews-item">
+        <span class="latestnews-date">2025.12.20</span>
+        <span class="latestnews-tag">プレスリリース</span>
+        <span class="latestnews-title">累計支援企業数230社を突破。創業8年で到達したマイルストーンについてご報告します</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+  <div class="logos-lbl">導入企業（一部）</div>
+  <div class="logos-track-wrap">
+    <div class="logos-track" id="logoTrack">
+      <div class="logo-item"><span class="logo-name">TOYOTA INDUSTRIES</span></div>
+      <div class="logo-item"><span class="logo-name">MITSUI & CO.</span></div>
+      <div class="logo-item"><span class="logo-name">RECRUIT HD</span></div>
+      <div class="logo-item"><span class="logo-name">SOFTBANK CORP</span></div>
+      <div class="logo-item"><span class="logo-name">NIPPON STEEL</span></div>
+      <div class="logo-item"><span class="logo-name">MARUBENI</span></div>
+      <div class="logo-item"><span class="logo-name">HONDA MOTOR</span></div>
+      <div class="logo-item"><span class="logo-name">ITOCHU CORP</span></div>
+      <div class="logo-item"><span class="logo-name">PANASONIC</span></div>
+      <div class="logo-item"><span class="logo-name">DENSO CORP</span></div>
+      <!-- 複製（無限ループ用） -->
+      <div class="logo-item"><span class="logo-name">TOYOTA INDUSTRIES</span></div>
+      <div class="logo-item"><span class="logo-name">MITSUI & CO.</span></div>
+      <div class="logo-item"><span class="logo-name">RECRUIT HD</span></div>
+      <div class="logo-item"><span class="logo-name">SOFTBANK CORP</span></div>
+      <div class="logo-item"><span class="logo-name">NIPPON STEEL</span></div>
+      <div class="logo-item"><span class="logo-name">MARUBENI</span></div>
+      <div class="logo-item"><span class="logo-name">HONDA MOTOR</span></div>
+      <div class="logo-item"><span class="logo-name">ITOCHU CORP</span></div>
+      <div class="logo-item"><span class="logo-name">PANASONIC</span></div>
+      <div class="logo-item"><span class="logo-name">DENSO CORP</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-inner">
+    <div class="cta-card">
+      <div class="cta-card-top">
+        <div class="cta-dot"></div>
+        <div class="cta-lbl">Contact</div>
+      </div>
+      <div class="cta-title">お問い合わせ</div>
+      <p class="cta-desc">採用やパートナー応募、お見積もり依頼や詳しいご相談をされたい場合にはお問い合わせフォームをご活用ください。</p>
+      <a href="#" class="cta-btn">お問い合わせする →</a>
+    </div>
+    <div class="cta-card">
+      <div class="cta-card-top">
+        <div class="cta-dot"></div>
+        <div class="cta-lbl">Request Information</div>
+      </div>
+      <div class="cta-title">資料請求</div>
+      <p class="cta-desc">社内で検討されたい方のために実績などをまとめた会社案内をPDFでご用意しています。ご自由にダウンロードください。</p>
+      <a href="#" class="cta-btn">資料をダウンロードする →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">NEXUS STRATEGY株式会社</div>
+        <div class="footer-tagline">DX戦略立案・システム実装・組織変革支援</div>
+      </div>
+      <div class="footer-links">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">サイトマップ</a>
+        <a href="#">採用情報</a>
+        <a href="#">お問い合わせ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 NEXUS STRATEGY Inc. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+</script>
+</html>
